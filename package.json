@@ -1,0 +1,18 @@
+{
+  "name": "maata-chat",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -k -n api,client -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace @maata-chat/server run dev",
+    "dev:client": "npm --workspace @maata-chat/client run dev",
+    "build": "npm --workspace @maata-chat/client run build && npm --workspace @maata-chat/server run build",
+    "start": "npm --workspace @maata-chat/server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
